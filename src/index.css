@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 95%;
+
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 0 85% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 25 90% 55%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 60%;
+
+    --accent: 35 100% 50%;
+    --accent-foreground: 0 0% 5%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+    --ring: 0 85% 55%;
+
+    --radius: 0.75rem;
+
+    --neon-red: 0 100% 60%;
+    --neon-orange: 25 100% 55%;
+    --neon-warm: 15 90% 50%;
+
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-korean: 'Noto Sans KR', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+
+    --shadow-neon: 0 0 20px hsl(0 85% 55% / 0.4), 0 0 60px hsl(0 85% 55% / 0.15);
+    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.5);
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 0% / 0.3) 0%, hsl(0 0% 0% / 0.8) 100%);
+    --gradient-neon: linear-gradient(135deg, hsl(0 85% 55%), hsl(25 100% 55%));
+    --gradient-warm: linear-gradient(135deg, hsl(0 85% 55% / 0.15), hsl(25 100% 55% / 0.1));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .neon-text {
+    text-shadow: 0 0 10px hsl(var(--neon-red) / 0.8), 0 0 40px hsl(var(--neon-red) / 0.4), 0 0 80px hsl(var(--neon-red) / 0.2);
+  }
+
+  .neon-border {
+    box-shadow: 0 0 10px hsl(var(--neon-red) / 0.4), inset 0 0 10px hsl(var(--neon-red) / 0.1);
+    border: 1px solid hsl(var(--neon-red) / 0.5);
+  }
+
+  .glass-card {
+    background: hsl(0 0% 10% / 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid hsl(0 0% 100% / 0.08);
+  }
+
+  .food-card {
+    @apply rounded-2xl overflow-hidden transition-all duration-500;
+    background: hsl(var(--card));
+    box-shadow: var(--shadow-card);
+  }
+
+  .food-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-neon);
+  }
+
+  .steam-animation {
+    position: relative;
+  }
+
+  .steam-animation::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 40%;
+    background: linear-gradient(to top, transparent, hsl(0 0% 100% / 0.05), transparent);
+    animation: steam 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .section-padding {
+    @apply px-4 py-16 md:px-8 lg:px-16 lg:py-24;
+  }
+
+  .korean-accent {
+    font-family: var(--font-korean);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-neon {
+    background: var(--gradient-neon);
+  }
+
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+}
+
+@keyframes steam {
+  0%, 100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(0) scaleY(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateX(-50%) translateY(-30px) scaleY(1.2);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+html {
+  scroll-behavior: smooth;
+}
